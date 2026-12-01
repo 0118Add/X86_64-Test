@@ -57,10 +57,14 @@ if [ -n "$HONK_TOOLCHAIN_PATH" ] && [ -f "$HONK_TOOLCHAIN_PATH" ]; then
     sudo tar --zstd -xf /tmp/bpf-linker.tar.zst -C /usr/local/bin
           
     # 安装 Zig 编译器
-    echo "📦 正在安装 Zig v${ZIG_VERSION}..."
-    curl --retry 3 --retry-delay 2 -fsSL -o /tmp/zig.tar.xz "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz"
-    sudo tar -xJf /tmp/zig.tar.xz -C /usr/local
-    sudo ln -sf "/usr/local/zig-x86_64-linux-${ZIG_VERSION}/zig" /usr/local/bin/zig
+    echo "📦 正在通过 PyPI 安装 Zig 编译器..."
+    sudo apt-get update && sudo apt-get install -y python3-pip
+    pip3 install --break-system-packages -U ziglang
+    export PATH="$HOME/.local/bin:$PATH"
+
+    ZIG_BIN=$(command -v python-zig)
+    [ -n "$ZIG_BIN" ] || { echo "❌ 错误：未找到 python-zig 安装路径！"; exit 1; }
+    sudo ln -sf "$ZIG_BIN" /usr/local/bin/zig
     echo "✅ honk 专用宿主机工具链安装完成！"
 else
     echo "⚠️ 指定目录未检测到 honk_toolchain.sh 脚本，跳过专用工具链安装。"
