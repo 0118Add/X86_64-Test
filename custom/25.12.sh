@@ -67,9 +67,7 @@ sed -i '/customized in this file/a net.netfilter.nf_conntrack_max=165535' packag
 #wget -O ./package/base-files/files/etc/banner https://raw.githubusercontent.com/0118Add/X86_64-Test/main/general/banner
 
 # autoCore
-#git clone https://github.com/8688Add/autocore package/autocore
 git clone https://github.com/sbwml/autocore-arm -b openwrt-25.12 package/autocore
-#curl -fsSL https://raw.githubusercontent.com/0118Add/X86_64-Test/main/10_system.js > package/autocore/files/generic/10_system.js
 
 # Default settings
 merge_package https://github.com/8688Add/openwrt_pkgs openwrt_pkgs/default-settings
@@ -95,7 +93,7 @@ merge_package https://github.com/Openwrt-Passwall/openwrt-passwall-packages open
 
 # homeproxy
 #git clone --depth 1 -b master https://github.com/fun200/homeproxy_plus package/luci-app-homeproxy
-git clone --depth 1 -b master https://github.com/sjnhnp/homeproxy package/luci-app-homeproxy
+git clone --depth 1 -b dev https://github.com/immortalwrt/homeproxy package/luci-app-homeproxy
 #merge_package https://github.com/sbwml/openwrt_helloworld openwrt_helloworld/luci-app-homeproxy
 #merge_package https://github.com/VIKINGYFY/packages packages/luci-app-homeproxy
 #merge_package https://github.com/VIKINGYFY/packages packages/sing-box
@@ -110,7 +108,7 @@ sed -i "s/ImmortalWrt proxy/OpenWrt proxy/g" package/luci-app-homeproxy/htdocs/l
 #git clone https://github.com/kenzok8/openwrt-daede package/daede
 #git clone https://github.com/kenzok8/openwrt-clashoo package/clashoo
 #git clone -b kix --depth 1 https://github.com/QiuSimons/luci-app-dae package/dae
-git clone -b master --depth 1 https://github.com/QiuSimons/luci-app-honk package/honk
+git clone -b master --depth 1 https://github.com/QiuSimons/luci-app-daeuniverse package/openwrt-daeuniverse
 git clone https://github.com/QiuSimons/vmlinux-btf package/vmlinux-btf
 #sed -i 's/PKG_VERSION:=.*/PKG_VERSION:=2026.06.14/g' package/daed/daed/Makefile
 #sed -i 's/DAED_VERSION:=.*/DAED_VERSION:=daed-4d6a433/g' package/daed/daed/Makefile
@@ -177,17 +175,7 @@ sed -i 's/解除网易云音乐播放限制/音乐解锁/g' feeds/luci/applicati
 # Dockerman
 rm -rf feeds/luci/applications/luci-app-dockerman
 git clone https://github.com/sbwml/luci-app-dockerman feeds/luci/applications/luci-app-dockerman
-#rm -rf feeds/packages/utils/{docker,dockerd,containerd,runc}
-#git clone https://github.com/sbwml/packages_utils_docker feeds/packages/utils/docker
-#git clone https://github.com/sbwml/packages_utils_dockerd feeds/packages/utils/dockerd
-#git clone https://github.com/sbwml/packages_utils_containerd feeds/packages/utils/containerd
-#git clone https://github.com/sbwml/packages_utils_runc feeds/packages/utils/runc
 sed -i 's/"admin/"admin\/services/g' feeds/luci/applications/luci-app-dockerman/root/usr/share/luci/menu.d/luci-app-dockerman.json
-#sed -i 's/"admin",/"admin","services",/g' package/dockerman/applications/luci-app-dockerman/luasrc/controller/*.lua
-#sed -i 's/"admin/"admin\/services/g' package/dockerman/applications/luci-app-dockerman/luasrc/model/*.lua
-#sed -i 's/"admin/"admin\/services/g' package/dockerman/applications/luci-app-dockerman/luasrc/model/cbi/dockerman/*.lua
-#sed -i 's/"admin/"admin\/services/g' package/dockerman/applications/luci-app-dockerman/luasrc/view/dockerman/*.htm
-#sed -i 's/"admin/"admin\/services/g' package/dockerman/applications/luci-app-dockerman/luasrc/view/dockerman/cbi/*.htm
 
 # turboacc
 #git clone https://github.com/chenmozhijin/turboacc package/turboacc
@@ -227,8 +215,8 @@ echo "🔍 正在全盘扫描并解锁 Go 工具链限制..."
 find . -type f -name "*.mk" -exec grep -l "GOTOOLCHAIN=local" {} + | xargs -r sed -i 's/GOTOOLCHAIN=local/GOTOOLCHAIN=auto/g'
 echo "✅ 所有潜在的 Go 工具链限制已动态解除"
     
-# --- 整合 luci-app-honk 的宿主机编译环境依赖 ---
-echo "🔧 正在搜索并配置 luci-app-honk 所需的宿主机工具链..."
+# --- 整合 luci-app-daeuniverse 的宿主机编译环境依赖 ---
+echo "🔧 正在搜索并配置 luci-app-daeuniverse 所需的宿主机工具链..."
         
 # 1. 安装 Rust 环境并直接设置为最新稳定版 (stable)
 if ! command -v rustup &> /dev/null; then
@@ -247,10 +235,10 @@ rustc --version
 # 2. 限定在 package 和 feeds 目录下快速精准搜索 honk_toolchain.sh
 HONK_TOOLCHAIN_PATH=""
 for candidate in \
-    "package/luci-app-honk/honk/honk_toolchain.sh" \
-    "package/luci-app-honk/honk_toolchain.sh" \
-    "feeds/luci/applications/luci-app-honk/honk/honk_toolchain.sh" \
-    "feeds/luci/applications/luci-app-honk/honk_toolchain.sh"; do
+    "package/luci-app-daeuniverse/honk/honk_toolchain.sh" \
+    "package/luci-app-daeuniverse/honk_toolchain.sh" \
+    "feeds/luci/applications/luci-app-daeuniverse/honk/honk_toolchain.sh" \
+    "feeds/luci/applications/luci-app-daeuniverse/honk_toolchain.sh"; do
     if [ -f "$candidate" ]; then
     HONK_TOOLCHAIN_PATH="$candidate"
     break
