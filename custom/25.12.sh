@@ -85,6 +85,7 @@ git clone -b dev --depth 1 https://github.com/vernesong/OpenClash package/OpenCl
 
 # nikki-rs
 git clone -b main --depth 1 https://github.com/CHKayanami/OpenWrt-nikki-rs package/nikki-rs
+sed -i '3 a\\t\t"order": 50,' package/nikki-rs/luci-app-nikki-rs/root/usr/share/luci/menu.d/luci-app-nikki-rs.json
 
 # Shared for PassWall and ShadowsocksR Plus+
 rm -rf feeds/packages/net/{xray-core,sing-box,v2ray-geodata}
