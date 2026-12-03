@@ -83,6 +83,9 @@ git clone https://github.com/sbwml/feeds_packages_lang_node feeds/packages/lang/
 # OpenClash
 git clone -b dev --depth 1 https://github.com/vernesong/OpenClash package/OpenClash
 
+# nikki-rs
+git clone -b main --depth 1 https://github.com/CHKayanami/OpenWrt-nikki-rs package/nikki-rs
+
 # Shared for PassWall and ShadowsocksR Plus+
 rm -rf feeds/packages/net/{xray-core,sing-box,v2ray-geodata}
 #git clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages package/passwall-packages -b main
