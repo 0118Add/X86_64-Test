@@ -108,7 +108,7 @@ sed -i "s/ImmortalWrt proxy/OpenWrt proxy/g" package/custom/luci-app-homeproxy/h
 # dae daed
 #git clone https://github.com/kenzok8/openwrt-daede package/daede
 #git clone -b kix --depth 1 https://github.com/QiuSimons/luci-app-dae package/dae
-git clone -b master --depth 1 https://github.com/QiuSimons/luci-app-honk package/honk
+git clone -b master --depth 1 https://github.com/QiuSimons/luci-app-daeuniverse package/openwrt-daeuniverse
 git clone https://github.com/QiuSimons/vmlinux-btf package/vmlinux-btf
 #sed -i 's/PKG_VERSION:=.*/PKG_VERSION:=2026.06.14/g' package/daed/daed/Makefile
 #sed -i 's/DAED_VERSION:=.*/DAED_VERSION:=daed-4d6a433/g' package/daed/daed/Makefile
@@ -215,8 +215,8 @@ echo "🔍 正在全盘扫描并解锁 Go 工具链限制..."
 find . -type f -name "*.mk" -exec grep -l "GOTOOLCHAIN=local" {} + | xargs -r sed -i 's/GOTOOLCHAIN=local/GOTOOLCHAIN=auto/g'
 echo "✅ 所有潜在的 Go 工具链限制已动态解除"
     
-# --- 整合 luci-app-honk 的宿主机编译环境依赖 ---
-echo "🔧 正在搜索并配置 luci-app-honk 所需的宿主机工具链..."
+# --- 整合 luci-app-daeuniverse 的宿主机编译环境依赖 ---
+echo "🔧 正在搜索并配置 luci-app-daeuniverse 所需的宿主机工具链..."
         
 # 1. 安装 Rust 环境并直接设置为最新稳定版 (stable)
 if ! command -v rustup &> /dev/null; then
@@ -235,10 +235,10 @@ rustc --version
 # 2. 限定在 package 和 feeds 目录下快速精准搜索 honk_toolchain.sh
 HONK_TOOLCHAIN_PATH=""
 for candidate in \
-    "package/luci-app-honk/honk/honk_toolchain.sh" \
-    "package/luci-app-honk/honk_toolchain.sh" \
-    "feeds/luci/applications/luci-app-honk/honk/honk_toolchain.sh" \
-    "feeds/luci/applications/luci-app-honk/honk_toolchain.sh"; do
+    "package/luci-app-daeuniverse/honk/honk_toolchain.sh" \
+    "package/luci-app-daeuniverse/honk_toolchain.sh" \
+    "feeds/luci/applications/luci-app-daeuniverse/honk/honk_toolchain.sh" \
+    "feeds/luci/applications/luci-app-daeuniverse/honk_toolchain.sh"; do
     if [ -f "$candidate" ]; then
     HONK_TOOLCHAIN_PATH="$candidate"
     break
