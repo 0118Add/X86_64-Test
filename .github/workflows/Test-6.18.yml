@@ -14,8 +14,8 @@ on:
   workflow_dispatch:
 
 env:
-  REPO_URL: https://github.com/openwrt/openwrt
-  REPO_BRANCH: main
+  REPO_URL: https://github.com/graysky2/openwrt
+  REPO_BRANCH: kernel-7.3
   FEEDS_CONF: feeds.conf.default
   CONFIG_FILE: configs/6.18.config
   DIY_P1_SH: custom/diy-part01.sh
