@@ -87,7 +87,7 @@ sed -i "s/ImmortalWrt proxy/OpenWrt proxy/g" package/luci-app-homeproxy/htdocs/l
 # dae daed
 #git clone https://github.com/kenzok8/openwrt-daede package/daede
 #git clone -b kix --depth 1 https://github.com/QiuSimons/luci-app-dae package/dae
-git clone -b kix --depth 1 https://github.com/QiuSimons/luci-app-daeuniverse package/openwrt-daeuniverse
+git clone -b master --depth 1 https://github.com/QiuSimons/luci-app-daeuniverse package/openwrt-daeuniverse
 git clone https://github.com/QiuSimons/vmlinux-btf package/vmlinux-btf
 
 # ttyd
@@ -157,7 +157,7 @@ git clone https://github.com/QiuSimons/FlowCone package/FlowCone
 git clone https://github.com/muink/luci-app-natmapt package/luci-app-natmapt
 git clone https://github.com/muink/openwrt-natmapt package/natmapt
 git clone https://github.com/muink/openwrt-stuntman package/stuntman
-merge_package https://github.com/8688Add/OpenWrt-Add OpenWrt-Add/lede_pkg
+git_sparse_clone master  https://github.com/8688Add/OpenWrt-Add lede_pkg
 
 # 修正部分从第三方仓库拉取的软件 Makefile 路径问题
 #find package/*/ -maxdepth 2 -path "*/Makefile" | xargs -i sed -i 's/..\/..\/luci.mk/$(TOPDIR)\/feeds\/luci\/luci.mk/g' {}
