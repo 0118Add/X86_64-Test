@@ -8,7 +8,7 @@
 # Description: Build OpenWrt using GitHub Actions
 #
 
-name: Build OpenWrt-6.18
+name: Build OpenWrt-7.3
 
 on:
   workflow_dispatch:
@@ -17,14 +17,14 @@ env:
   REPO_URL: https://github.com/graysky2/openwrt
   REPO_BRANCH: kernel-7.3
   FEEDS_CONF: feeds.conf.default
-  CONFIG_FILE: configs/6.18.config
+  CONFIG_FILE: configs/7.3.config
   DIY_P1_SH: custom/diy-part01.sh
-  DIY_P2_SH: custom/6.18.sh
+  DIY_P2_SH: custom/7.3.sh
   CLASH_KERNEL: amd64
   CACHE_TOOLCHAIN: false
   UPLOAD_BIN_DIR: false
   FIRMWARE_RELEASE: true
-  FIRMWARE_TAG: X86_64-6.18
+  FIRMWARE_TAG: X86_64-7.3
   TZ: Asia/Shanghai
 
 jobs:
