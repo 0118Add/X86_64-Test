@@ -218,9 +218,6 @@ echo "✅ 所有潜在的 Go 工具链限制已动态解除"
 # --- 整合 QiuSimons/luci-app-daeuniverse 的宿主机编译环境依赖 ---
 echo "🔧 正在搜索并配置 luci-app-daeuniverse 所需的宿主机工具链..."
 
-# --- 整合 luci-app-daeuniverse 的宿主机编译环境依赖 ---
-echo "🔧 正在搜索并配置 luci-app-daeuniverse 所需的宿主机工具链..."
-        
 # 1. 安装 Rust 环境并直接设置为最新稳定版 (stable)
 if ! command -v rustup &> /dev/null; then
     # 使用 --default-toolchain stable 自动获取并安装最新稳定版
