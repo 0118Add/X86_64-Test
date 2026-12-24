@@ -188,9 +188,7 @@ sed -i '16s/ \\$//' feeds/luci/collections/luci/Makefile
 curl -fsSL https://raw.githubusercontent.com/0118Add/X86_64-Test/main/general/25_storage.js > ./feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/25_storage.js
 curl -fsSL https://raw.githubusercontent.com/immortalwrt/luci/master/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js > ./package/autocore/files/generic/29_ports.js
 #sed -i 's/WireGuard/WiGd状态/g' feeds/luci/protocols/luci-proto-wireguard/root/usr/share/luci/menu.d/luci-proto-wireguard.json
-rm -rf feeds/packages/net/adguardhome
-rm -rf feeds/packages/net/cloudflared
-rm -rf feeds/packages/net/tailscale
+#rm -rf feeds/packages/net/adguardhome
 rm -rf feeds/luci/applications/luci-app-advanced-reboot
 
 # rust
