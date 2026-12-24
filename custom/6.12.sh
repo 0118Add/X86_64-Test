@@ -95,11 +95,12 @@ sed -i "s/ImmortalWrt proxy/OpenWrt proxy/g" package/luci-app-homeproxy/htdocs/l
 #git clone https://github.com/nikkinikki-org/OpenWrt-momo package/OpenWrt-momo
 
 # dae daed
-#git clone https://github.com/kenzok8/openwrt-daede package/daede
+git clone https://github.com/kenzok8/openwrt-honk package/openwrt-honk
+git clone https://github.com/kenzok8/vmlinux-btf package/vmlinux-btf
 #git clone https://github.com/kenzok8/openwrt-clashoo package/clashoo
 #git clone -b kix --depth 1 https://github.com/QiuSimons/luci-app-dae package/dae
-git clone -b master --depth 1 https://github.com/QiuSimons/luci-app-daeuniverse package/openwrt-daeuniverse
-git clone https://github.com/QiuSimons/vmlinux-btf package/vmlinux-btf
+#git clone -b master --depth 1 https://github.com/QiuSimons/luci-app-daeuniverse package/openwrt-daeuniverse
+#git clone https://github.com/QiuSimons/vmlinux-btf package/vmlinux-btf
 #sed -i 's/PKG_VERSION:=.*/PKG_VERSION:=2026.06.14/g' package/daed/daed/Makefile
 #sed -i 's/DAED_VERSION:=.*/DAED_VERSION:=daed-4d6a433/g' package/daed/daed/Makefile
 #sed -i 's/WING_VERSION:=.*/WING_VERSION:=wing-dc50308/g' package/daed/daed/Makefile
@@ -202,16 +203,16 @@ rm -rf feeds/luci/applications/luci-app-advanced-reboot
 #curl -fsSL https://raw.githubusercontent.com/0118Add/X86_64-Test/main/patch/release-os > package/base-files/files/etc/os-release
 
 # 调用 DAE universe.sh，并自动清理 Windows 换行符
-BUILD_PATH="$GITHUB_WORKSPACE/patch/DAE universe.sh"
-if [ -f "$BUILD_PATH" ]; then
-  echo "🧹 正在自动清理 DAE universe.sh 的 Windows 换行符 (CRLF -> LF)..."
-  sed -i 's/\r$//' "$BUILD_PATH"
+#BUILD_PATH="$GITHUB_WORKSPACE/patch/DAE universe.sh"
+#if [ -f "$BUILD_PATH" ]; then
+#  echo "🧹 正在自动清理 DAE universe.sh 的 Windows 换行符 (CRLF -> LF)..."
+#  sed -i 's/\r$//' "$BUILD_PATH"
   
-  echo "🔑 正在赋予 DAE universe.sh 执行权限..."
-  chmod +x "$BUILD_PATH"  # 加上这行更稳妥
+#  echo "🔑 正在赋予 DAE universe.sh 执行权限..."
+#  chmod +x "$BUILD_PATH"  # 加上这行更稳妥
   
-  echo "🚀 正在执行 DAE universe.sh..."
-  bash "$BUILD_PATH"
-fi
+#  echo "🚀 正在执行 DAE universe.sh..."
+#  bash "$BUILD_PATH"
+#fi
 ./scripts/feeds update -i
 ./scripts/feeds install -a
