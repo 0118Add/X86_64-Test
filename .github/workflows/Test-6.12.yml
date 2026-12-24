@@ -29,7 +29,7 @@ env:
 
 jobs:
   Build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     steps:
     - name: Checkout
@@ -41,8 +41,7 @@ jobs:
         echo -e "💻 Server running on Ubuntu: [ Release: $(cat /etc/os-release | grep VERSION_CODENAME | cut -d '=' -f2) / Host: $(arch) ] \n"
         echo -e "🧮 Server CPU configuration information: \n$(cat /proc/cpuinfo | grep name | cut -f2 -d: | uniq -c) \n"    
     
-    - name: Initialize the build environment
-      id: init
+    - name: Init build dependencies
       env:
         DEBIAN_FRONTEND: noninteractive
       run: |
@@ -65,7 +64,7 @@ jobs:
         sudo timedatectl set-ntp true
         date -u
         timedatectl status || true
-        df -h
+        df -Th
 
     - name: Create simulated physical disk
       run: |
