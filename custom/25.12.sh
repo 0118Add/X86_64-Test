@@ -73,7 +73,6 @@ git clone https://github.com/sbwml/autocore-arm -b openwrt-25.12 package/autocor
 merge_package https://github.com/8688Add/openwrt_pkgs openwrt_pkgs/default-settings
 
 # golang 27.x
-rm -rf feeds/packages/lang/golang/golang1.26
 #rm -rf feeds/packages/lang/golang
 #git clone https://github.com/sbwml/packages_lang_golang -b 27.x feeds/packages/lang/golang
 
