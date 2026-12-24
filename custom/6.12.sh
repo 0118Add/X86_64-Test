@@ -66,14 +66,14 @@ git_sparse_clone master https://github.com/8688Add/openwrt_pkgs default-settings
 
 # 预编译 node
 rm -rf feeds/packages/lang/node
-git clone https://github.com/sbwml/feeds_packages_lang_node feeds/packages/lang/node -b packages-25.12
+git clone https://github.com/sbwml/feeds_packages_lang_node feeds/packages/lang/node -b packages-24.10
 
 # OpenClash
 git clone -b dev --depth 1 https://github.com/vernesong/OpenClash package/OpenClash
 
 # nikki-rs
-git clone -b main --depth 1 https://github.com/CHKayanami/OpenWrt-nikki-rs package/nikki-rs
-sed -i '3 a\\t\t"order": 50,' package/nikki-rs/luci-app-nikki-rs/root/usr/share/luci/menu.d/luci-app-nikki-rs.json
+#git clone -b main --depth 1 https://github.com/CHKayanami/OpenWrt-nikki-rs package/nikki-rs
+#sed -i '3 a\\t\t"order": 50,' package/nikki-rs/luci-app-nikki-rs/root/usr/share/luci/menu.d/luci-app-nikki-rs.json
 
 # Shared for PassWall and ShadowsocksR Plus+
 rm -rf feeds/packages/net/{xray-core,sing-box,v2ray-geodata}
