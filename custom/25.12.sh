@@ -151,10 +151,10 @@ sed -i 's/vpn/services/g' package/luci-app-zerotier/root/usr/share/luci/menu.d/l
 
 # 克隆lean仓库
 #git clone --depth=1 -b master https://github.com/coolsnowwolf/lede lean
-git clone --depth=1 -b master https://github.com/coolsnowwolf/packages lean-packages
+git clone --depth=1 -b master https://github.com/openwrt/packages op-packages
 #cp -rf lean/package/kernel/r8152 package/kernel/r8152
 #ln -sf ../../../package/kernel/r8152 ./package/kernel/r8152
-cp -rf lean-packages/lang/golang feeds/packages/lang/golang
+cp -rf op-packages/lang/golang feeds/packages/lang/golang
 ln -sf ../../../feeds/packages/lang/golang ./package/feeds/packages/golang
 
 # 克隆immortalwrt-luci packages仓库
