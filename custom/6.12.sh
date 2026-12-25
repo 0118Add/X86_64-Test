@@ -214,5 +214,29 @@ rm -rf feeds/luci/applications/luci-app-advanced-reboot
 #  echo "🚀 正在执行 DAE universe.sh..."
 #  bash "$BUILD_PATH"
 #fi
+
+# 1. 将 Rust 安装到固定目录（避免 OpenWrt 编译时篡改 $HOME 导致找不到 cargo）
+export RUSTUP_HOME="/tmp/rustup"
+export CARGO_HOME="/tmp/cargo"
+
+if [ ! -x "$CARGO_HOME/bin/cargo" ]; then
+    curl --proto '=https' --tlsv1.2 -sSf https://rustup.rs | sh -s -- -y --no-modify-path
+fi
+
+"$CARGO_HOME/bin/rustup" target add x86_64-unknown-linux-musl
+
+# 2. 精准修补 flowcone 的 Makefile（兼容放在 package/FlowCone 或 package/flowcone 两种目录结构）
+FLOWCONE_MK=$(find package -maxdepth 4 -path "*/flowcone/Makefile" | head -n 1)
+
+if [ -n "$FLOWCONE_MK" ]; then
+    echo ">>> 正在修补 FlowCone Makefile: $FLOWCONE_MK"
+    # 修复 A：将 $(HOME)/.cargo/bin 替换为真实的 /tmp/cargo/bin
+    sed -i 's|\$(HOME)/\.cargo/bin|/tmp/cargo/bin|g' "$FLOWCONE_MK"
+    # 修复 B：在调用 cargo 前显式导出 CARGO_HOME 和 RUSTUP_HOME
+    sed -i 's|export PATH="/tmp/cargo/bin:\$(PATH)";|export CARGO_HOME="/tmp/cargo"; export RUSTUP_HOME="/tmp/rustup"; export PATH="/tmp/cargo/bin:\$(PATH)";|g' "$FLOWCONE_MK"
+    # 修复 C：将链接器从 $(TARGET_CC) 改为 $(TARGET_CROSS)gcc，彻底解决开启 ccache 时的带空格报错
+    sed -i 's|LINKER="\$(TARGET_CC)"|LINKER="\$(TARGET_CROSS)gcc"|g' "$FLOWCONE_MK"
+fi
+
 ./scripts/feeds update -i
 ./scripts/feeds install -a
