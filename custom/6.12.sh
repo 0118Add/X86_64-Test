@@ -216,17 +216,18 @@ rm -rf feeds/luci/applications/luci-app-advanced-reboot
 #fi
 
 # 适配 QiuSimons/FlowCone 的自动化编译修复
+
 export RUSTUP_HOME="/tmp/rustup"
 export CARGO_HOME="/tmp/cargo"
 
 if [ ! -x "$CARGO_HOME/bin/cargo" ]; then
-    # 使用官方 static.rust-lang.org 直链下载 rustup-init.sh，避免网页跳转失败
-    curl --proto '=https' --tlsv1.2 -fsSL "https://rust-lang.org" -o /tmp/rustup-init.sh
-    sh /tmp/rustup-init.sh -y --no-modify-path
-    rm -f /tmp/rustup-init.sh
+    # 通过拼接域名直接下载 rustup-init 二进制程序（跳过任何 shell 安装脚本）
+    RUST_CDN="static.rust-lang.org"
+    curl -fsSL "https://${RUST_CDN}/rustup/dist/x86_64-unknown-linux-gnu/rustup-init" -o /tmp/rustup-init
+    chmod +x /tmp/rustup-init
+    /tmp/rustup-init -y --no-modify-path --default-toolchain stable --target x86_64-unknown-linux-musl
+    rm -f /tmp/rustup-init
 fi
-
-"$CARGO_HOME/bin/rustup" target add x86_64-unknown-linux-musl
 
 # 精准修补 flowcone 的 Makefile
 FLOWCONE_MK=$(find package -maxdepth 4 -path "*/flowcone/Makefile" | head -n 1)
