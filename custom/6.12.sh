@@ -202,17 +202,6 @@ rm -rf feeds/luci/applications/luci-app-advanced-reboot
 #sed -i '/# timezone/i sed -i "s/\\(DISTRIB_DESCRIPTION=\\).*/\\1'\''OpenWrt $(sed -n "s/DISTRIB_DESCRIPTION='\''OpenWrt \\([^ ]*\\) .*/\\1/p" /etc/openwrt_release)'\'',/" /etc/openwrt_release\nsource /etc/openwrt_release \&\& sed -i -e "s/distversion\\s=\\s\\".*\\"/distversion = \\"$DISTRIB_ID $DISTRIB_RELEASE ($DISTRIB_REVISION)\\"/g" -e '\''s/distname    = .*$/distname    = ""/g'\'' /usr/lib/lua/luci/version.lua\nsed -i "s/luciname    = \\".*\\"/luciname    = \\"LuCI openwrt-24.10\\"/g" /usr/lib/lua/luci/version.lua\nsed -i "s/luciversion = \\".*\\"/luciversion = \\"v'$(date +%Y%m%d)'\\"/g" /usr/lib/lua/luci/version.lua\necho "export const revision = '\''v'$(date +%Y%m%d)'\'\'', branch = '\''LuCI openwrt-24.10'\'';" > /usr/share/ucode/luci/version.uc\n/etc/init.d/rpcd restart\n' package/default-settings/default/zzz-default-settings
 #curl -fsSL https://raw.githubusercontent.com/0118Add/X86_64-Test/main/patch/release-os > package/base-files/files/etc/os-release
 
-# 强制剥离 FlowCone 链接器中的 ccache 前缀（无视全局 CCACHE 状态）
-FLOWCONE_MK="package/FlowCone/openwrt/flowcone/Makefile"
-if [ -f "$FLOWCONE_MK" ]; then
-    sed -i 's/LINKER="$(TARGET_CC)"/LINKER="$(TARGET_CROSS)gcc"/g' "$FLOWCONE_MK"
-    sed -i 's/CC_$(RUST_TARGET_UPPER)="$(TARGET_CC)"/CC_$(RUST_TARGET_UPPER)="$(TARGET_CROSS)gcc"/g' "$FLOWCONE_MK"
-    sed -i 's/CXX_$(RUST_TARGET_UPPER)="$(TARGET_CXX)"/CXX_$(RUST_TARGET_UPPER)="$(TARGET_CROSS)g++"/g' "$FLOWCONE_MK"
-    echo "✅ 已强制修正 FlowCone Makefile 链接器"
-else
-    echo "⚠️ 未找到 $FLOWCONE_MK，请检查 FlowCone 仓库存放路径！"
-fi
-
 # 调用 DAE universe.sh，并自动清理 Windows 换行符
 #BUILD_PATH="$GITHUB_WORKSPACE/patch/DAE universe.sh"
 #if [ -f "$BUILD_PATH" ]; then
