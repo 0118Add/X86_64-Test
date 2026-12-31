@@ -66,7 +66,7 @@ git clone https://github.com/sbwml/packages_lang_golang -b 27.x feeds/packages/l
 
 # 预编译 node
 rm -rf feeds/packages/lang/node
-git clone https://github.com/sbwml/feeds_packages_lang_node feeds/packages/lang/node -b packages-24.10
+git clone https://github.com/sbwml/feeds_packages_lang_node feeds/packages/lang/node -b packages-25.12
 
 # OpenClash
 git clone -b dev --depth 1 https://github.com/vernesong/OpenClash package/OpenClash
